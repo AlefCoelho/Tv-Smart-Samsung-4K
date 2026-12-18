@@ -1,0 +1,77 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "assistente da tv",
+      "intents": [
+        {
+          "name": "PerguntarClaudeIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "pergunte ao claude {pergunta}",
+            "pergunta pro claude {pergunta}",
+            "pergunte para o claude {pergunta}",
+            "claude {pergunta}",
+            "perguntar ao claude {pergunta}",
+            "pergunte ao cloud {pergunta}",
+            "pergunta pro cloud {pergunta}",
+            "pergunte para o cloud {pergunta}",
+            "cloud {pergunta}",
+            "perguntar ao cloud {pergunta}"
+          ]
+        },
+        {
+          "name": "PerguntarChatGptIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "pergunte ao chatgpt {pergunta}",
+            "pergunta pro chatgpt {pergunta}",
+            "pergunte para o chatgpt {pergunta}",
+            "chatgpt {pergunta}",
+            "perguntar ao chatgpt {pergunta}",
+            "pergunte ao chat gpt {pergunta}",
+            "pergunta pro chat gpt {pergunta}",
+            "pergunte para o chat gpt {pergunta}",
+            "chat gpt {pergunta}",
+            "perguntar ao chat gpt {pergunta}",
+            "pergunte ao chat g p t {pergunta}",
+            "pergunta pro chat g p t {pergunta}",
+            "pergunte para o chat g p t {pergunta}",
+            "chat g p t {pergunta}",
+            "perguntar ao chat g p t {pergunta}"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        }
+      ],
+      "types": []
+    }
+  }
+}
