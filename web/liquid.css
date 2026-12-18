@@ -1,0 +1,142 @@
+/*
+ * Liquid glass: the TV Smart look, over home.css (loaded after it, so these rules win at equal weight).
+ *
+ * A colorful wallpaper behind everything, and every surface as clear glass on it: a thin bright rim, a water-drop
+ * highlight at the top and a soft glow along the bottom edge, all drawn with borders and gradients on ::before and
+ * ::after. No box-shadow and no backdrop-filter: the 2021 AU7700 this is for runs the `lite` class (tv.js), which
+ * turns every shadow and transition off, and its Chromium has no backdrop-filter. The wallpaper's color blobs are
+ * soft already, so the glass doesn't need a blur to read as glass. Plain ES5-era CSS: no variables, no grid.
+ */
+
+/* MARK: - Wallpaper */
+
+#sky .day {
+  background-color: #DCE6FF;
+  background-image:
+    -webkit-radial-gradient(12% 18%, circle, rgba(255, 168, 214, 0.85), rgba(255, 168, 214, 0) 34%),
+    -webkit-radial-gradient(88% 14%, circle, rgba(130, 196, 255, 0.9), rgba(130, 196, 255, 0) 36%),
+    -webkit-radial-gradient(70% 92%, circle, rgba(176, 146, 255, 0.8), rgba(176, 146, 255, 0) 40%),
+    -webkit-radial-gradient(8% 96%, circle, rgba(118, 236, 214, 0.7), rgba(118, 236, 214, 0) 36%);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 168, 214, 0.85), rgba(255, 168, 214, 0) 34%),
+    radial-gradient(circle at 88% 14%, rgba(130, 196, 255, 0.9), rgba(130, 196, 255, 0) 36%),
+    radial-gradient(circle at 70% 92%, rgba(176, 146, 255, 0.8), rgba(176, 146, 255, 0) 40%),
+    radial-gradient(circle at 8% 96%, rgba(118, 236, 214, 0.7), rgba(118, 236, 214, 0) 36%);
+}
+#sky .night {
+  background-color: #060818;
+  background-image:
+    -webkit-radial-gradient(14% 12%, circle, rgba(76, 52, 230, 0.85), rgba(76, 52, 230, 0) 38%),
+    -webkit-radial-gradient(90% 18%, circle, rgba(196, 38, 160, 0.7), rgba(196, 38, 160, 0) 34%),
+    -webkit-radial-gradient(76% 96%, circle, rgba(10, 160, 176, 0.7), rgba(10, 160, 176, 0) 38%),
+    -webkit-radial-gradient(6% 92%, circle, rgba(32, 96, 230, 0.75), rgba(32, 96, 230, 0) 36%);
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(76, 52, 230, 0.85), rgba(76, 52, 230, 0) 38%),
+    radial-gradient(circle at 90% 18%, rgba(196, 38, 160, 0.7), rgba(196, 38, 160, 0) 34%),
+    radial-gradient(circle at 76% 96%, rgba(10, 160, 176, 0.7), rgba(10, 160, 176, 0) 38%),
+    radial-gradient(circle at 6% 92%, rgba(32, 96, 230, 0.75), rgba(32, 96, 230, 0) 36%);
+}
+/* The veil only dims the wallpaper a little; over a pick's photo it stays as strong as before, for the text. */
+#sky .veil { background: rgba(245, 245, 250, 0.18); }
+.night #sky .veil { background: rgba(4, 6, 20, 0.22); }
+#sky canvas.on ~ .veil { background: rgba(245, 245, 247, 0.7); }
+.night #sky canvas.on ~ .veil { background: rgba(8, 9, 18, 0.7); }
+
+/* MARK: - The glass material */
+
+.glass, #platter, .round {
+  background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.24));
+  background: linear-gradient(rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.24));
+  box-shadow: none;
+}
+.night .glass, .night #platter, .night .round {
+  background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  background: linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  box-shadow: none;
+}
+
+/* The drawer's keys and panels carry text: a little more frost there. */
+.glass {
+  background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.44));
+  background: linear-gradient(rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.44));
+}
+.night .glass {
+  background: -webkit-linear-gradient(top, rgba(40, 40, 60, 0.6), rgba(16, 16, 28, 0.46));
+  background: linear-gradient(rgba(40, 40, 60, 0.6), rgba(16, 16, 28, 0.46));
+}
+
+/* The rim (brighter at the top, where the light comes from) and the water-drop highlight, on top of the fill. */
+.glass::before, #platter::before, .round::before, .tile::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  background:
+    -webkit-radial-gradient(28% 0%, ellipse, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 52%),
+    -webkit-linear-gradient(top, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.14));
+  background:
+    radial-gradient(ellipse at 28% 0%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.14));
+  pointer-events: none;
+}
+.glass::before, .round::before { border-color: rgba(255, 255, 255, 0.85); border-bottom-color: rgba(255, 255, 255, 0.45); }
+.night .glass::before, .night .round::before, .night #platter::before {
+  border-color: rgba(255, 255, 255, 0.28);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background:
+    -webkit-radial-gradient(28% 0%, ellipse, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 52%),
+    -webkit-linear-gradient(top, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.07));
+  background:
+    radial-gradient(ellipse at 28% 0%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.07));
+}
+#platter::before { border-color: rgba(255, 255, 255, 0.85); border-bottom-color: rgba(255, 255, 255, 0.4); }
+
+/* Focused, a glass button or key fills with light, as before, and drops its highlight. */
+.round.focus, .night .round.focus, .key.focus, .night .key.focus { background: #FFF; }
+.round.focus::before, .key.focus::before { border-color: #FFF; background: none; }
+
+/* MARK: - App icons: the brand's color under a drop of glass */
+
+.tile { border-radius: 34px; box-shadow: none; }
+.night .tile { box-shadow: none; }
+.tile::before {
+  border-color: rgba(255, 255, 255, 0.42);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  background:
+    -webkit-radial-gradient(26% -10%, ellipse, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0) 55%),
+    -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.16));
+  background:
+    radial-gradient(ellipse at 26% -10%, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.16));
+  z-index: 1;
+}
+.tile img, .tile .word { z-index: 2; }
+/* Focused: a bright ring inside the edge, so the focus shows without a shadow. */
+.tile::after {
+  bottom: 0;
+  height: auto;
+  border-radius: inherit;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  border: 4px solid rgba(255, 255, 255, 0.95);
+  background: none;
+  z-index: 3;
+}
+.tile.focus { box-shadow: none; }
+.night .tile.focus { box-shadow: none; }
+
+/* MARK: - Tabs, cards and text over the wallpaper */
+
+.tab.focus, .night .tab.focus { box-shadow: none; }
+.card .img, .night .card .img, .card.focus .img { box-shadow: none; }
+.card .img { border-radius: 26px; }
+.card .img::after { border-radius: 26px; box-shadow: none; border: 3px solid rgba(255, 255, 255, 0.9); -webkit-box-sizing: border-box; box-sizing: border-box; }
+.night .row-title, .night .panel .head { color: rgba(255, 255, 255, 0.82); }
