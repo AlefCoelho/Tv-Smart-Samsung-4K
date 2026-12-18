@@ -285,7 +285,9 @@ var TV = (function () {
   /** Websites that sit on the shelf like apps. They open in the TV's own browser, whose pointer the remote moves. */
   var SITES = [
     {id: 'site:https://www.lucroturbopro.com.br', title: 'LucroTurbo', icon: '', color: ''},
-    {id: 'site:https://vicegame.store', title: 'ViceGame', icon: '', color: ''}
+    {id: 'site:https://vicegame.store', title: 'ViceGame', icon: '', color: ''},
+    {id: 'site:https://claude.ai', title: 'Claude', icon: '', color: ''},
+    {id: 'site:https://chatgpt.com', title: 'ChatGPT', icon: '', color: ''}
   ];
 
   function openSite(id, done) {

@@ -109,6 +109,8 @@
   var SHELF = [
     ['lucroturbo', /lucroturbopro/, /^lucroturbo/i, ['#18C964', '#0A6B4A']],
     ['vicegame', /vicegame/, /^vicegame/i, ['#FF3CAC', '#784BA0']],
+    ['claude', /claude\.ai/, /^claude$/i, ['#E0896A', '#B5532F']],
+    ['chatgpt', /chatgpt\.com/, /^chatgpt$/i, ['#2E2E33', '#0D0D0F']],
     ['netflix', /^netflix$/, /netflix/i, ['#0A0A0A', '#000000']],
     ['youtube', /youtube/, /^youtube$/i, ['#1C1C1E', '#09090A']],
     ['prime', /^amazon$/, /prime video|^amazon( instant)? video$/i, ['#2AA8FF', '#0A68D4']],   // not Amazon Alexa
@@ -125,7 +127,7 @@
   ];
   // Apps shown at once, as on Android: 8 (today's smallest tiles, 178 wide); the shelf scrolls for the rest. The
   // built-in list keeps 8 too.
-  var SHELF_VISIBLE = 8, FEW_APPS = 10;
+  var SHELF_VISIBLE = 8, FEW_APPS = 12;
 
   function shelfKey(app) {
     for (var i = 0; i < SHELF.length; i++) if (SHELF[i][1].test(app.id) || SHELF[i][2].test(app.title)) return SHELF[i];
