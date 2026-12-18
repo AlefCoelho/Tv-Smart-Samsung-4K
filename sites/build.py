@@ -17,6 +17,8 @@ OUT = os.path.join(ROOT, 'out', 'sites')
 SITES = [
     ('LucroTurbo', 'LucroTurbo', 'https://www.lucroturbopro.com.br/', ('#18C964', '#0A6B4A'), 'LT'),
     ('ViceGameTV', 'ViceGame', 'https://vicegame.store/', ('#FF3CAC', '#784BA0'), 'VG'),
+    ('ClaudeAITV', 'Claude', 'https://claude.ai/', ('#E0896A', '#B5532F'), 'C'),
+    ('ChatGPTApp', 'ChatGPT', 'https://chatgpt.com/', ('#2E2E33', '#0D0D0F'), 'G'),
 ]
 
 CONFIG = '''<?xml version="1.0" encoding="UTF-8"?>

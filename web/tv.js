@@ -293,7 +293,9 @@ var TV = (function () {
   // Sites that also exist as their own TV app (sites/build.py): opened as that app when it's installed.
   var SITE_APPS = {
     'site:https://www.lucroturbopro.com.br': 'LucroTurbo.App',
-    'site:https://vicegame.store': 'ViceGameTV.App'
+    'site:https://vicegame.store': 'ViceGameTV.App',
+    'site:https://claude.ai': 'ClaudeAITV.App',
+    'site:https://chatgpt.com': 'ChatGPTApp.App'
   };
 
   function openSite(id, done) {
@@ -340,7 +342,7 @@ var TV = (function () {
         var ids = ((window.CONFIG || {}).shelfApps || []).filter(function (w) { return w.indexOf('.') > 0; });
         for (var i = 0; i < list.length; i++) {
           var a = list[i];
-          if (!a.id || a.id === self || SAMSUNG_HIDDEN.test(a.id) || /^(LucroTurbo|ViceGameTV)\.App$/.test(a.id) || (a.show === false && ids.indexOf(a.id) < 0)) continue;
+          if (!a.id || a.id === self || SAMSUNG_HIDDEN.test(a.id) || /^(LucroTurbo|ViceGameTV|ClaudeAITV|ChatGPTApp)\.App$/.test(a.id) || (a.show === false && ids.indexOf(a.id) < 0)) continue;
           out.push(samsungApp(a));
         }
         ids.forEach(function (id) {
