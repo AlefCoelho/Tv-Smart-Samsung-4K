@@ -280,6 +280,39 @@ var TV = (function () {
     try { self = window.tizen.application.getCurrentApplication().appInfo.id; } catch (e) {}
   }
 
+  // MARK: - Sites
+
+  /** Websites that sit on the shelf like apps. They open in the TV's own browser, whose pointer the remote moves. */
+  var SITES = [
+    {id: 'site:https://www.lucroturbopro.com.br', title: 'LucroTurbo', icon: '', color: ''},
+    {id: 'site:https://vicegame.store', title: 'ViceGame', icon: '', color: ''}
+  ];
+
+  function openSite(id, done) {
+    var url = id.slice(5);
+    function failed() { if (done) done(false); }
+    if (samsung) {
+      try {
+        var control = new window.tizen.ApplicationControl('http://tizen.org/appcontrol/operation/view', url, null, null, null);
+        // The browser by name first (org.tizen.browser on Samsung TVs), then whatever answers view for the address.
+        window.tizen.application.launchAppControl(control, 'org.tizen.browser', function () { if (done) done(true); },
+            function () {
+              try {
+                window.tizen.application.launchAppControl(control, null, function () { if (done) done(true); }, failed);
+              } catch (e) { failed(); }
+            });
+      } catch (e) { failed(); }
+      return;
+    }
+    if (webos) {
+      luna('luna://com.webos.applicationManager/launch', {id: 'com.webos.app.browser', params: {target: url}},
+          function (res) { if (done) done(!!res); });
+      return;
+    }
+    try { window.open(url, '_blank'); } catch (e) {}
+    if (done) setTimeout(function () { done(true); }, 0);
+  }
+
   // MARK: - Samsung
 
   function samsungApps(done) {
@@ -847,8 +880,9 @@ var TV = (function () {
       else if (done) done(false);
     },
 
-    /** Installed apps, as the TV's launcher lists them: [{id, title, icon, color}]. */
-    apps: function (done) {
+    /** Installed apps, as the TV's launcher lists them, then our own sites: [{id, title, icon, color}]. */
+    apps: function (whenListed) {
+      function done(list) { whenListed(SITES.concat(list || [])); }
       if (samsung) { samsungApps(done); return; }
       if (!webos) {
         done(SAMPLE.map(function (s) { return {id: s[0], title: s[1], icon: '', color: s[2]}; }));
@@ -905,6 +939,7 @@ var TV = (function () {
 
     /** Opens an app (or an input); done(ok). */
     launch: function (id, params, done) {
+      if (id.indexOf('site:') === 0) { openSite(id, done); return; }
       if (samsung) {
         stopWatch();
         if (id.indexOf('source:') === 0) samsungSource(id, done);
