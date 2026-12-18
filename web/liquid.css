@@ -140,3 +140,17 @@
 .card .img { border-radius: 26px; }
 .card .img::after { border-radius: 26px; box-shadow: none; border: 3px solid rgba(255, 255, 255, 0.9); -webkit-box-sizing: border-box; box-sizing: border-box; }
 .night .row-title, .night .panel .head { color: rgba(255, 255, 255, 0.82); }
+
+/* MARK: - Light version for slow TVs (`lite` on <html>, set by tv.js: the AU7700 and other low-memory sets; night is on <body>)
+ * The gradient highlights on ::before are repainted on every tile each time the shelf moves, which those GPUs can't
+ * keep up with. There the glass keeps only a flat fill and a thin rim on the element itself: one layer, no gradients
+ * but the wallpaper's, which is painted once. */
+
+.lite .glass::before, .lite #platter::before, .lite .round::before, .lite .tile::before { display: none; }
+.lite .glass, .lite #platter, .lite .round { background: rgba(255, 255, 255, 0.4); border: 1.5px solid rgba(255, 255, 255, 0.75); }
+.lite .glass { background: rgba(255, 255, 255, 0.6); }
+.lite .night .glass, .lite .night #platter, .lite .night .round { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); }
+.lite .night .glass { background: rgba(30, 30, 46, 0.6); }
+.lite .round.focus, .lite .key.focus { background: #FFF; }
+.lite .tile { border: 1.5px solid rgba(255, 255, 255, 0.35); }
+.lite .glass, .lite #platter, .lite .round, .lite .tile { -webkit-box-sizing: border-box; box-sizing: border-box; }
