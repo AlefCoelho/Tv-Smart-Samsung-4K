@@ -1,0 +1,157 @@
+/*
+ * Friends (social.js): its sheet, in the sheets' dark glass, and the number on the Friends button.
+ * Plain ES5-era CSS, as home.css: no variables, no grid, no backdrop-filter. The `lite` class drops the shadows.
+ */
+
+#social .box {
+  position: absolute;
+  left: 360px;
+  top: 90px;
+  width: 1200px;
+  border-radius: 44px;
+  padding: 34px 36px 28px;
+  box-sizing: border-box;
+  background: -webkit-linear-gradient(top, rgba(40, 42, 54, 0.95), rgba(16, 18, 26, 0.97));
+  background: linear-gradient(rgba(40, 42, 54, 0.95), rgba(16, 18, 26, 0.97));
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+#social .head { position: relative; height: 96px; margin-bottom: 14px; }
+#social .head .avatar { position: absolute; left: 6px; top: 4px; }
+#social .head .who { position: absolute; left: 112px; top: 6px; right: 0; }
+#social .head > .title { position: absolute; left: 12px; top: 18px; }
+#social .title { padding: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#social .who .sub { margin-top: 4px; font-size: 26px; font-weight: 500; color: rgba(255, 255, 255, 0.65); letter-spacing: 0.02em; }
+
+#social .avatar {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 50px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #FFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+/* The list: 8 rows of 78 px in view, sections included, scrolled by social.js. */
+#social .list { position: relative; height: 624px; overflow: hidden; }
+#social .rows { -webkit-transition: -webkit-transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1); transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1); }
+#social .section {
+  height: 70px;
+  margin-bottom: 8px;
+  padding: 0 24px;
+  line-height: 84px;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#social .section.note { line-height: 70px; text-transform: none; letter-spacing: 0; font-size: 26px; font-weight: 500; color: rgba(255, 255, 255, 0.75); }
+#social .row {
+  position: relative;
+  height: 70px;
+  margin-bottom: 8px;
+  border-radius: 22px;
+  padding: 0 24px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 70px;
+  white-space: nowrap;
+}
+#social .row.focus { background: rgba(255, 255, 255, 0.13); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+#social .row.warn .label { color: #FF8A80; }
+#social .row .avatar { position: absolute; left: 14px; top: 10px; }
+#social .row .text { position: absolute; left: 82px; right: 380px; top: 0; height: 70px; overflow: hidden; }
+#social .row .text .label { overflow: hidden; text-overflow: ellipsis; }
+#social .row .text .sub { position: absolute; left: 0; right: 0; top: 40px; line-height: 26px; font-size: 21px; font-weight: 500; color: rgba(255, 255, 255, 0.55); overflow: hidden; text-overflow: ellipsis; }
+#social .row .text .label { line-height: 44px; padding-top: 2px; }
+#social .row .text .label:only-child { line-height: 70px; padding-top: 0; }
+/* Rows without an avatar start at the edge. */
+#social .row > .text:first-child { left: 24px; }
+#social .row .value { position: absolute; right: 24px; top: 0; font-weight: 500; color: rgba(255, 255, 255, 0.9); }
+#social .row .value .avatar { margin-top: 10px; }
+
+#social .buttons { position: absolute; right: 12px; top: 10px; height: 50px; }
+#social .btn {
+  display: inline-block;
+  height: 50px;
+  margin-left: 10px;
+  padding: 0 24px;
+  border-radius: 25px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 50px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+#social .btn.focus { background: #FFF; color: #1D1D1F; }
+#social .btn.warn { background: #FF453A; color: #FFF; }
+
+#social .row.field { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18); }
+#social .row.field.focus { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7); }
+#social .row.field input {
+  width: 100%;
+  height: 70px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #FFF;
+  font: inherit;
+  line-height: 70px;
+}
+#social .row.field input::-webkit-input-placeholder { color: rgba(255, 255, 255, 0.45); }
+#social .row.field input::placeholder { color: rgba(255, 255, 255, 0.45); }
+
+#social .hint { padding: 14px 18px 0; font-size: 22px; font-weight: 500; color: rgba(255, 255, 255, 0.5); }
+#social .hint.warn { color: #FFC266; }
+
+/* Signing in: the QR code on the left, the steps and the code on the right. */
+#social .pair { position: relative; height: 420px; margin: 10px 0 6px; }
+#social .qr { position: absolute; left: 10px; top: 0; width: 380px; height: 380px; border-radius: 28px; background: #FFF; overflow: hidden; }
+#social .qr canvas { display: block; margin: 25px auto 0; width: 330px; height: 330px; image-rendering: pixelated; }
+#social .steps { position: absolute; left: 440px; right: 10px; top: 0; }
+#social .steps .lead { font-size: 32px; font-weight: 700; line-height: 1.3; margin-bottom: 22px; }
+#social .steps .step { font-size: 27px; font-weight: 500; line-height: 1.5; color: rgba(255, 255, 255, 0.85); }
+#social .steps .code { margin-top: 26px; font-size: 64px; font-weight: 700; letter-spacing: 0.12em; }
+#social .steps .small { margin-top: 6px; font-size: 22px; color: rgba(255, 255, 255, 0.55); }
+
+/* The number on the Friends button. */
+.round .badge {
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #FF3B30;
+  color: #FFF;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+  display: none;
+  z-index: 2;
+}
+.round .badge.on { display: block; }
+
+.rtl #social .head .avatar { left: auto; right: 6px; }
+.rtl #social .head .who { left: 0; right: 112px; }
+.rtl #social .row .avatar { left: auto; right: 14px; }
+.rtl #social .row .text { left: 380px; right: 82px; }
+.rtl #social .row > .text:first-child { right: 24px; }
+.rtl #social .row .value { right: auto; left: 24px; }
+.rtl #social .buttons { right: auto; left: 12px; }
+.rtl #social .steps { left: 10px; right: 440px; }
+.rtl #social .qr { left: auto; right: 10px; }
