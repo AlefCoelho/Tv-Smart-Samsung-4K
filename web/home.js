@@ -507,18 +507,30 @@
     var buttons = $('buttons');
     buttons.innerHTML = '';
     var own = boxKey() !== 'live';
-    var defs = [[own ? 'tv' : 'live_tv', own ? boxLabel() : tr('light|Live TV')], ['hdmi', tr('HDMI Inputs')], ['settings', tr('light|Settings')]];
-    for (var b = 0; b < 3; b++) {
-      var r = el('button', 'round' + (b === 2 ? ' last' : ''), buttons);
+    var defs = [[own ? 'tv' : 'live_tv', own ? boxLabel() : tr('light|Live TV')], ['hdmi', tr('HDMI Inputs')], ['group', Social.text('Friends')], ['settings', tr('light|Settings')]];
+    for (var b = 0; b < defs.length; b++) {
+      var r = el('button', 'round' + (b === defs.length - 1 ? ' last' : ''), buttons);
       sym(defs[b][0], r);
       el('div', 'tip', r, defs[b][1]);
+      if (b === FRIENDS - 3) el('div', 'badge', r);
       hover(r, Z.TOP, 3 + b);
     }
+    renderBadge();
     buttonsRoom = -1;
     placeButtons();
   }
 
   var buttonsRoom = -1;
+  var FRIENDS = 5, LAST_TOP = 6;   // st.top of the Friends button and of the last one (Settings)
+
+  /** The Friends button's number: invites waiting and what's new (Social.badge). */
+  function renderBadge() {
+    var b = $('buttons').children[FRIENDS - 3], n = window.Social ? Social.badge() : 0;
+    var badge = b && b.querySelector('.badge');
+    if (!badge) return;
+    badge.textContent = n > 9 ? '9+' : I18N.digits(String(n));
+    setClass(badge, 'on', n > 0);
+  }
 
   /**
    * The buttons sit at the end edge of the screen: the right, or the left when mirrored. Home Settings > Small clock
@@ -530,7 +542,7 @@
     var room = on ? clock.offsetWidth + 16 : 0, list = $('buttons').children;
     if (room === buttonsRoom) return;
     buttonsRoom = room;
-    for (var b = 0; b < list.length; b++) startAt(list[b], 1596 + 88 * b - room);
+    for (var b = 0; b < list.length; b++) startAt(list[b], 1596 + 88 * (b - list.length + 3) - room);
   }
 
   function renderQuotes() {
@@ -1768,6 +1780,7 @@
         if (st.top < 3) return;
         if (st.top === 3) { var box2 = boxTV(); if (box2) launcher(box2.id, boxLabel())(); }
         else if (st.top === 4) { st.zone = Z.SHELF; openDrawer(); st.drawer = firstPort(); updateFocus(); }
+        else if (st.top === FRIENDS) Social.open();
         else openSettings();
         return;
       case Z.CARDS:
@@ -1838,7 +1851,7 @@
         break;
       case Z.TOP:
         if (dx) {
-          st.top = Math.max(Data.hasKey() ? 0 : 3, Math.min(5, st.top + dx));   // without the picks the tabs can't hold focus
+          st.top = Math.max(Data.hasKey() ? 0 : 3, Math.min(LAST_TOP, st.top + dx));   // without the picks the tabs can't hold focus
           if (st.top < 3) selectTab(st.top);   // as on Apple TV: focusing a tab selects it
         } else if (dy > 0) {
           if (cards.length) { st.zone = Z.CARDS; st.card = Math.min(cards.length - 1, st.top < 3 ? 0 : cards.length - 1); }
@@ -1901,6 +1914,7 @@
   /** The pointer focuses what it's over (the Magic Remote, or a mouse when previewing). */
   function hover(node, zone, index) {
     node.onmouseover = function () {
+      if (Social.isOpen()) return;
       if (saverOn || (sheetOpen() !== (zone === Z.APPS || zone === Z.SETTINGS || zone === Z.EDIT || zone === Z.LANG || zone === Z.CITY || zone === Z.KEY || zone === Z.ABOUT))) return;
       if (zone === Z.DRAWER && st.zone !== Z.DRAWER) return;
       if (zone !== Z.DRAWER && st.zone === Z.DRAWER && zone !== Z.SHELF) return;
@@ -2082,6 +2096,7 @@
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode;
     if (poke(k === TV.keys.ok)) { e.preventDefault(); return; }   // the first press only wakes the screen (or OK watches)
+    if (Social.isOpen()) { if (Social.key(k)) e.preventDefault(); return; }   // the Friends sheet has its own focus
     if (typing(k)) return;
     if (k === TV.keys.left) move(-1, 0);
     else if (k === TV.keys.right) move(1, 0);
@@ -2194,6 +2209,14 @@
     if (st.zone === Z.SETTINGS) renderSettings();
   });
 
+  // Friends: the button's number follows the server, news is a toast, and closing the sheet gives the focus back.
+  Social.listen(function (what, text) {
+    if (what === 'badge') renderBadge();
+    else if (what === 'news') toast(text);
+    else if (what === 'closed') { renderBadge(); updateFocus(); }
+  });
+  Social.start();
+
   window.addEventListener('resize', fit);
   document.addEventListener('webOSRelaunch', reopened);   // LG: opened again while running
   window.addEventListener('appcontrol', reopened);        // Samsung: the same
@@ -2214,7 +2237,7 @@
   I18N.setClock(Prefs.clockFormat());
   checkNight();   // now, from the last forecast: not after the TV lists its apps, with the day look until then
   // LG's screensaver waits only when ours will show: not under a sheet (ours waits there), and not without photos.
-  TV.holdScreenSaver(function () { return !sheetOpen() && (saverMode() === 'clock' || saverPhotos().length > 0); });
+  TV.holdScreenSaver(function () { return !sheetOpen() && !Social.isOpen() && (saverMode() === 'clock' || saverPhotos().length > 0); });
   fit();
   renderTop();
   applyDim();
@@ -2234,7 +2257,7 @@
     applyDim();   // automatic: medium from 22:00, off again at 07:00
     // Only on screen: behind another app nobody presses our keys, so idleAt grows old and the screensaver would start
     // there, turning photos every 12 s for nothing while Netflix or YouTube plays.
-    if (!document.hidden && !saverOn && !ambientOn && !sheetOpen() && Date.now() - idleAt > SAVER_AFTER) {
+    if (!document.hidden && !saverOn && !ambientOn && !sheetOpen() && !Social.isOpen() && Date.now() - idleAt > SAVER_AFTER) {
       if (saverMode() === 'clock') showAmbient(); else showSaver();
     }
     if (saverOn) tickSaverClock($('saver').querySelector('.clock'));
