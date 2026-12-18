@@ -290,9 +290,22 @@ var TV = (function () {
     {id: 'site:https://chatgpt.com', title: 'ChatGPT', icon: '', color: ''}
   ];
 
+  // Sites that also exist as their own TV app (sites/build.py): opened as that app when it's installed.
+  var SITE_APPS = {
+    'site:https://www.lucroturbopro.com.br': 'LucroTurbo.App',
+    'site:https://vicegame.store': 'ViceGameTV.App'
+  };
+
   function openSite(id, done) {
     var url = id.slice(5);
     function failed() { if (done) done(false); }
+    if (samsung && SITE_APPS[id]) {
+      try {
+        window.tizen.application.launch(SITE_APPS[id], function () { if (done) done(true); },
+            function () { delete SITE_APPS[id]; openSite(id, done); });
+        return;
+      } catch (e) {}
+    }
     if (samsung) {
       try {
         var control = new window.tizen.ApplicationControl('http://tizen.org/appcontrol/operation/view', url, null, null, null);
@@ -327,7 +340,7 @@ var TV = (function () {
         var ids = ((window.CONFIG || {}).shelfApps || []).filter(function (w) { return w.indexOf('.') > 0; });
         for (var i = 0; i < list.length; i++) {
           var a = list[i];
-          if (!a.id || a.id === self || SAMSUNG_HIDDEN.test(a.id) || (a.show === false && ids.indexOf(a.id) < 0)) continue;
+          if (!a.id || a.id === self || SAMSUNG_HIDDEN.test(a.id) || /^(LucroTurbo|ViceGameTV)\.App$/.test(a.id) || (a.show === false && ids.indexOf(a.id) < 0)) continue;
           out.push(samsungApp(a));
         }
         ids.forEach(function (id) {
